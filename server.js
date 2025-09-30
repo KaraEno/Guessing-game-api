@@ -58,9 +58,9 @@ const startRound = () => {
   if (gm.userId === currentGMId && players.length < 4) {
     gm.ws.send(
       JSON.stringify({
-        type: "system",
+        type: "error",
         category: "self",
-        notice: "At least 3 players + GM are required to start a game.",
+        notice: "At least 3 players are required to start a game.",
       })
     );
     return;
@@ -276,6 +276,10 @@ wss.on("connection", (ws) => {
         };
         broadcast(payload);
       } else if (data.type === "startRound") {
+        broadcast({
+          type: "question",
+          notice: currentQuestion,
+        });
         startRound();
       } else if (data.type === "setQuestion") {
         currentQuestion = data.question;
